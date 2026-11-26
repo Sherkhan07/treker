@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Уәде 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: full-bleed sky band splash (flag sky + sun), then a sticky top bar and a grid of task cards; bottom tab bar on phones */
+:root{
+  --bg:#F1F6F7; --surface:#FFFFFF; --surface-2:#E7F0F2; --ink:#0F2329; --muted:#566D74; --line:#D2E0E3;
+  --sky:#00869F; --sky-ink:#FFFFFF; --sky-soft:#D4EEF3; --sun:#C98D00; --sun-strong:#F2B705; --sun-soft:#FAEDC6;
+  --good:#1A8A4D; --good-soft:#D6F0E1; --danger:#BC3E2A; --danger-soft:#F8DDD7;
+  --hero-a:#00809B; --hero-b:#14B0C6; --hero-ink:#FFFFFF; --heat0:#E3ECEE;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A161A; --surface:#11232A; --surface-2:#173038; --ink:#E4F0F2; --muted:#8EA8AE; --line:#223C43;
+  --sky:#2EC0DC; --sky-ink:#04252D; --sky-soft:#113A44; --sun:#F2BF3C; --sun-strong:#F2BF3C; --sun-soft:#3A2E10;
+  --good:#3FC882; --good-soft:#123427; --danger:#F07A63; --danger-soft:#3B1D17;
+  --hero-a:#04495A; --hero-b:#0A7086; --hero-ink:#F2FBFC; --heat0:#1A3037; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A161A; --surface:#11232A; --surface-2:#173038; --ink:#E4F0F2; --muted:#8EA8AE; --line:#223C43;
+  --sky:#2EC0DC; --sky-ink:#04252D; --sky-soft:#113A44; --sun:#F2BF3C; --sun-strong:#F2BF3C; --sun-soft:#3A2E10;
+  --good:#3FC882; --good-soft:#123427; --danger:#F07A63; --danger-soft:#3B1D17;
+  --hero-a:#04495A; --hero-b:#0A7086; --hero-ink:#F2FBFC; --heat0:#1A3037; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:.98rem;font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+
+.btn{border:0;border-radius:12px;padding:.6rem 1rem;font-weight:800;background:var(--surface-2);transition:transform .12s, background .2s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--sky);color:var(--sky-ink)}
+.btn.sun{background:var(--sun-strong);color:#1D1500}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.small{padding:.4rem .7rem;font-size:.85rem;border-radius:10px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* ---------- Splash ---------- */
+.hero{background:linear-gradient(170deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:3rem;position:relative;overflow:hidden}
+.hero-in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;display:grid;gap:1.25rem}
+.hero-sun{position:absolute;right:-60px;top:-40px;width:280px;height:280px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#FFD23F 0 28%,transparent 29%),repeating-conic-gradient(rgba(255,210,63,.55) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0 68%,transparent 70%);mask:radial-gradient(circle,#000 0 68%,transparent 70%);animation:spin 80s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hero h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:900;letter-spacing:-.02em}
+.hero .quote{font-size:1.08rem;max-width:34ch;font-weight:600;opacity:.95}
+.hero .quote cite{display:block;font-style:normal;font-size:.85rem;opacity:.75;margin-top:.25rem}
+.count{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.count b{font-family:var(--f-display);font-size:clamp(2.6rem,10vw,4rem);font-weight:900;color:#FFD23F;line-height:1}
+.count span{font-weight:700;opacity:.9}
+.pledge{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem}
+.pledge li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:.6rem .8rem;font-weight:700;font-size:.92rem}
+.pledge li small{display:block;font-weight:600;opacity:.8}
+.promise{border:0;border-radius:18px;padding:1.05rem 1.3rem;background:#FFD23F;color:#2A1F00;font-family:var(--f-display);font-weight:700;font-size:clamp(.95rem,3.6vw,1.15rem);
+  box-shadow:0 6px 0 #B8890A;transition:transform .1s, box-shadow .1s;text-align:center}
+.promise:active{transform:translateY(4px);box-shadow:0 2px 0 #B8890A}
+.promise[disabled]{opacity:.6}
+.sp-note{font-size:.88rem;opacity:.85}
+.sp-section{max-width:760px;margin:0 auto;padding:1.5rem max(16px,env(safe-area-inset-right,0px)) 2.5rem max(16px,env(safe-area-inset-left,0px));display:grid;gap:1rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.fact b{font-family:var(--f-display);font-size:1.4rem;color:var(--sky);display:block}
+
+/* ---------- Onboarding ---------- */
+.onb{max-width:520px;margin:0 auto;padding-block:2.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1rem}
+.onb form{display:grid;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem}
+.field{display:grid;gap:.35rem}
+.emojis{display:flex;flex-wrap:wrap;gap:.4rem}
+.emojis button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:1.4rem}
+.emojis button[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft)}
+
+/* ---------- App shell ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding-block:.6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:900;font-size:1.15rem;color:var(--sky)}
+.me{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1}
+.ava{width:40px;height:40px;border-radius:12px;background:var(--sky-soft);display:grid;place-items:center;font-size:1.35rem;flex:none}
+.me-txt{min-width:0;flex:1;max-width:260px}
+.me-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpbar{height:7px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:3px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun-strong),var(--sun));border-radius:9px;transition:width .5s}
+.me-sub{font-size:.75rem;color:var(--muted);font-weight:700}
+.streak{display:flex;align-items:center;gap:.3rem;font-weight:800;background:var(--sun-soft);color:var(--sun);border-radius:999px;padding:.3rem .7rem;font-family:var(--f-mono)}
+.streak.off{background:var(--surface-2);color:var(--muted)}
+.tabs{display:flex;gap:.25rem}
+.tabs button{border:0;background:transparent;padding:.5rem .8rem;border-radius:10px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:.35rem}
+.tabs button[aria-current="page"]{background:var(--sky-soft);color:var(--sky)}
+.tabs .badge{background:var(--danger);color:#fff;border-radius:999px;font-size:.7rem;padding:0 .4rem;line-height:1.4}
+.tabs svg{width:18px;height:18px}
+@media (max-width:760px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;
+    padding:.35rem max(8px,env(safe-area-inset-right,0px)) calc(.35rem + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .tabs button{flex-direction:column;gap:.1rem;font-size:.68rem;padding:.35rem .3rem;flex:1}
+  .tabs svg{width:22px;height:22px}
+  main.wrap{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))!important}
+  .brand{display:none}
+}
+main.wrap{max-width:1100px;margin:0 auto;padding-block:1.25rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.25rem}
+.view{display:grid;gap:1.25rem;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+
+/* ---------- Today ---------- */
+.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.dayhead h2{font-size:1.5rem}
+.left{font-weight:800;color:var(--sky)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.strip button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:.4rem 0;display:grid;justify-items:center;gap:.1rem;font-weight:800}
+.strip button small{font-size:.68rem;color:var(--muted);font-weight:800;text-transform:uppercase}
+.strip button[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft)}
+.strip .pip{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.strip .pip.p1{background:var(--sun-strong)} .strip .pip.p2{background:var(--good)}
+.daysum{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem}
+.daysum .big{font-family:var(--f-display);font-size:1.6rem;font-weight:900;color:var(--sun)}
+.daysum.full{background:var(--good-soft);border-color:var(--good)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.task{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:1rem;display:grid;gap:.8rem;align-content:start;min-width:0;transition:border-color .3s, background .3s}
+.task.done{border-color:var(--good);background:linear-gradient(0deg,var(--good-soft),var(--surface) 70%)}
+.task-h{display:flex;gap:.7rem;align-items:center}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--sky-soft);color:var(--sky)}
+.ico svg{width:24px;height:24px}
+.ico.t{font-family:var(--f-display);font-weight:900;font-size:.8rem}
+.task.done .ico{background:var(--good);color:#fff}
+.task-h .grow{flex:1;min-width:0}
+.sub{font-size:.85rem;color:var(--muted);font-weight:600}
+.xp{font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--sun);background:var(--sun-soft);padding:.2rem .5rem;border-radius:8px;white-space:nowrap}
+.meter{height:10px;border-radius:10px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sky);border-radius:10px;transition:width .4s}
+.task.done .meter i{background:var(--good)}
+.row{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.row input[type=number]{width:6.5rem;font-family:var(--f-mono);font-weight:700;text-align:center}
+.clock{font-family:var(--f-mono);font-size:2rem;font-weight:700;letter-spacing:.04em}
+.toggle{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:.7rem;font-weight:800;width:100%}
+.toggle.on{border-style:solid;border-color:var(--good);background:var(--good);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:.25rem;font-weight:800;font-size:.75rem;padding:.15rem .55rem;border-radius:999px;background:var(--sky-soft);color:var(--sky);font-family:var(--f-mono)}
+.chip.sun{background:var(--sun-soft);color:var(--sun)}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.wdots{display:flex;gap:.3rem;align-items:center}
+.wdots span{width:22px;height:22px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:.6rem;font-weight:800;color:var(--muted)}
+.wdots span.on{background:var(--sky);color:var(--sky-ink)}
+.wdots span.cur{outline:2px solid var(--sky);outline-offset:1px}
+.suggest{background:var(--surface-2);border-radius:12px;padding:.6rem .75rem;font-size:.9rem}
+.suggest b{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tip{display:grid;gap:.4rem;background:var(--sun-soft);border-radius:var(--r);padding:1rem 1.1rem}
+.tip p{font-weight:600}
+.banner{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sky-soft);border-radius:var(--r);padding:.9rem 1.1rem;font-weight:700}
+.banner.warn{background:var(--danger-soft)}
+
+/* ---------- Languages ---------- */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem}
+.ladder span{text-align:center;padding:.45rem 0;border-radius:9px;background:var(--surface-2);font-family:var(--f-mono);font-weight:700;font-size:.82rem;color:var(--muted)}
+.ladder span.past{background:var(--sky-soft);color:var(--sky)}
+.ladder span.cur{background:var(--sky);color:var(--sky-ink)}
+.plan{margin:0;padding-left:1.2rem;display:grid;gap:.35rem}
+
+/* ---------- Stats ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.85rem 1rem}
+.tile b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:700;margin-top:.15rem}
+.tile small{color:var(--muted);font-weight:700}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
+.chart svg{width:100%;height:auto;display:block}
+.heat-wrap{overflow-x:auto}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,16px);gap:4px;width:max-content}
+.heat i{width:16px;height:16px;border-radius:4px;background:var(--heat0);display:block}
+.heat i.l1{background:var(--sun-soft);box-shadow:inset 0 0 0 1px var(--sun)}
+.heat i.l2{background:var(--sky)} .heat i.l3{background:var(--good)}
+.heat i.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.heat i.today{outline:2px solid var(--ink);outline-offset:1px}
+.heat i.blank{visibility:hidden}
+.heat i.miss{background:var(--danger)}
+.legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:700;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:.25rem}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+.badge-c{border:1.5px solid var(--line);border-radius:14px;padding:.7rem .8rem;display:grid;gap:.15rem;opacity:.55}
+.badge-c.got{opacity:1;border-color:var(--sun);background:var(--sun-soft)}
+.badge-c b{font-size:.92rem}
+.badge-c small{color:var(--muted);font-weight:600;font-size:.8rem}
+.medal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-weight:900;font-family:var(--f-display);font-size:.8rem}
+.got .medal{background:var(--sun-strong);color:#2A1F00}
+
+/* ---------- Friends ---------- */
+.flist{display:grid;gap:.5rem}
+.person{display:flex;align-items:center;gap:.75rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0}
+.person .grow{flex:1;min-width:0}
+.person .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person.click{cursor:pointer}
+.person.click:hover{border-color:var(--sky)}
+.board{width:100%;border-collapse:collapse}
+.board td,.board th{padding:.5rem .4rem;text-align:left;border-bottom:1px solid var(--line)}
+.board th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.board tr.mine td{background:var(--sky-soft)}
+.board .rank{font-family:var(--f-display);font-weight:900;width:2.2rem}
+.table-wrap{overflow-x:auto}
+.wk{border-collapse:collapse;font-size:.85rem}
+.wk th,.wk td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid var(--line)}
+.wk td:first-child,.wk th:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.ok{color:var(--good);font-weight:900}
+.no{color:var(--line)}
+
+/* ---------- Modal, toast, confetti ---------- */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(5,20,25,.55);display:grid;place-items:center;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.modal-box{background:var(--surface);border-radius:20px;width:min(640px,100%);max-height:100%;overflow:auto;padding:1.25rem;display:grid;gap:1rem;position:relative}
+.modal-x{position:absolute;right:.7rem;top:.7rem;border:0;background:var(--surface-2);width:36px;height:36px;border-radius:10px;font-size:1.2rem}
+.q{font-size:1.15rem;font-weight:800}
+.opts{display:grid;gap:.5rem}
+.opts button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:.75rem .9rem;text-align:left;font-weight:700}
+.opts button:hover{border-color:var(--sky)}
+.result-lv{font-family:var(--f-display);font-size:4rem;font-weight:900;color:var(--sky);line-height:1}
+.toasts{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));display:grid;gap:.5rem;width:min(420px,calc(100% - 32px));pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);border-radius:14px;padding:.75rem 1rem;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:tin .3s ease-out}
+.toast.gold{background:var(--sun-strong);color:#2A1F00}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.floater{position:fixed;z-index:31;font-family:var(--f-display);font-weight:900;color:var(--sun);font-size:1.3rem;pointer-events:none;animation:flt 1.2s ease-out forwards}
+@keyframes flt{to{transform:translateY(-50px);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+
+/* ---------- v2: header, checkboxes, states ---------- */
+.top-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.me{flex:none;min-width:0}
+.me-txt{max-width:none}
+.me-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-in .tabs{grid-column:1 / -1;justify-self:start;margin-left:-.5rem}
+@media (min-width:1000px){.top-in{grid-template-columns:auto minmax(220px,1fr) auto}.top-in .tabs{grid-column:auto;margin-left:0}}
+@media (max-width:760px){.top-in{grid-template-columns:minmax(0,1fr)}.top-in .tabs{margin-left:0}}
+.check{display:flex;align-items:center;gap:.8rem;width:100%;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:.75rem .9rem;text-align:left;font-weight:800;font-size:1rem}
+.check .box{width:30px;height:30px;border-radius:9px;border:2.5px solid var(--line);display:grid;place-items:center;flex:none;font-size:1.1rem;font-weight:900;color:#fff;transition:background .2s,border-color .2s,transform .15s}
+.check:hover .box{border-color:var(--good)}
+.check.on{border-color:var(--good);background:var(--good-soft)}
+.check.on .box{background:var(--good);border-color:var(--good);transform:scale(1.05)}
+.check.miss{border-color:var(--danger);background:var(--danger-soft);cursor:default}
+.check.miss .box{background:var(--danger);border-color:var(--danger)}
+.check.lock{cursor:default}
+.task.miss{border-color:var(--danger);background:linear-gradient(0deg,var(--danger-soft),var(--surface) 70%)}
+.task.miss .ico{background:var(--danger);color:#fff}
+.mark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:.95rem}
+.mark.g{background:var(--good)} .mark.r{background:var(--danger)} .mark.n{background:var(--surface-2);color:var(--muted)}
+.strip .pip.pr{background:var(--danger)}
+.strip button{position:relative}
+.deadline{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-weight:700}
+.deadline b{font-family:var(--f-mono);color:var(--danger)}
+.lockbar{background:var(--surface-2);border-radius:12px;padding:.6rem .8rem;font-weight:700;font-size:.9rem}
+details.more summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--muted)}
+details.more[open] summary{margin-bottom:.5rem}
+.res{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.res a{display:inline-flex;align-items:center;gap:.35rem;background:var(--sky);color:var(--sky-ink);text-decoration:none;font-weight:800;font-size:.85rem;padding:.45rem .75rem;border-radius:10px}
+.res a:hover{filter:brightness(1.08)}
+.res small{color:var(--muted);font-weight:700}
+/* goals */
+.goals{display:grid;gap:.6rem}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .8rem;align-items:start;padding:.6rem 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border-top:0}
+.goal .gl{font-weight:800;grid-row:span 2}
+.ab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.15rem .5rem;font-size:.92rem}
+.ab .pt{font-family:var(--f-display);font-weight:900;font-size:.75rem;width:1.6rem;height:1.6rem;border-radius:7px;display:grid;place-items:center}
+.ab .pt.a{background:var(--surface-2);color:var(--muted)} .ab .pt.b{background:var(--sun-strong);color:#2A1F00}
+.gform{display:grid;gap:1.1rem}
+.gblock{display:grid;gap:.5rem;border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.gblock h3{display:flex;gap:.5rem;align-items:center}
+.gblock textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .65rem;resize:vertical;min-height:2.6rem;width:100%}
+.gblock label{font-size:.82rem;font-weight:800;color:var(--muted)}
+/* pomodoro */
+.pomo{display:grid;gap:.7rem}
+.pomo .ring{--p:0;width:150px;height:150px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+  background:conic-gradient(var(--pc,var(--danger)) calc(var(--p)*1turn),var(--surface-2) 0)}
+.pomo .ring>div{width:124px;height:124px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center}
+.pomo .ring .clock{font-size:1.7rem}
+.pomo .phase{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;gap:.3rem;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .7rem;font-weight:800;font-size:.82rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tomatoes{display:flex;gap:.25rem;flex-wrap:wrap;min-height:1.4rem;font-size:1.1rem}
+</style>
+
+<!-- ============ SPLASH ============ -->
+<section id="splash">
+  <div class="hero">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="eyebrow">Күн сайын · <span id="sp-year">2026</span> жылдың соңына дейін</p>
+      <h1>Уәде</h1>
+      <p class="quote" id="sp-quote"></p>
+      <div class="count"><b class="num" id="sp-days">36</b><span>күн қалды. Әр күн — сөзіңнің дәлелі.</span></div>
+      <ul class="pledge">
+        <li>Ағылшын тілі<small>аптасына 3 күн</small></li>
+        <li>Орыс тілі<small>аптасына 3 күн</small></li>
+        <li>Кітап<small>күнде кемінде 10 бет</small></li>
+        <li>Қадам<small>күнде 7 000</small></li>
+        <li>Разминка<small>күнде 5 минут</small></li>
+      </ul>
+      <button class="promise" id="btn-promise" disabled>Жүктелуде…</button>
+      <p class="sp-note" id="sp-note"></p>
+    </div>
+  </div>
+  <div class="sp-section">
+    <h2>Неге бұл жұмыс істейді</h2>
+    <div class="facts">
+      <div class="fact"><b>10 бет</b>Күніне 10 бет — жылына шамамен 12–15 кітап. 36 күнде 360+ бет.</div>
+      <div class="fact"><b>7 000 қадам</b>Ірі зерттеулерде күніне 7000+ қадам жүретін ересектердің өлім қаупі айтарлықтай төмен болған.</div>
+      <div class="fact"><b>3 × 2 тіл</b>Аптасына үш рет тұрақты сабақ бір реттік ұзақ сабақтан тиімдірек: ми қайталау арқылы бекітеді.</div>
+      <div class="fact"><b>5 минут</b>Қысқа разминка денені оятып, күннің ырғағын бастайды. Ең оңай жеңіс — бірінші жеңіс.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONBOARDING ============ -->
+<section id="onboard" hidden>
+  <div class="onb">
+    <p class="label">Уәде қабылданды</p>
+    <h2 style="font-size:1.6rem">Енді өзіңді таныстыр</h2>
+    <p class="muted">Достарың сені осы атпен табады. Кейін Профильден өзгертуге болады.</p>
+    <form id="onb-form">
+      <div class="field"><label for="onb-nick" class="label">Есімің / ник</label><input id="onb-nick" maxlength="24" required placeholder="Мысалы: Шерхан"></div>
+      <div class="field"><span class="label">Аватар</span><div class="emojis" id="onb-emojis"></div></div>
+      <div class="field"><label for="onb-book" class="label">Қазір оқып жатқан кітап (міндетті емес)</label><input id="onb-book" maxlength="60" placeholder="Мысалы: Абай жолы"></div>
+      <button class="btn primary" type="submit">Бастаймыз</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <span class="brand">Уәде</span>
+      <div class="me">
+        <div class="ava" id="h-ava">🦅</div>
+        <div class="me-txt">
+          <div class="me-name" id="h-name"></div>
+          <div class="xpbar"><i id="h-xpbar" style="width:0"></i></div>
+          <div class="me-sub" id="h-sub"></div>
+        </div>
+        <div class="streak" id="h-streak" title="Қатарынан орындалған күндер"></div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Бөлімдер"></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice"></div>
+    <section class="view" data-view="today"></section>
+    <section class="view" data-view="lang" hidden></section>
+    <section class="view" data-view="stats" hidden></section>
+    <section class="view" data-view="friends" hidden></section>
+    <section class="view" data-view="profile" hidden></section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-box" id="modal-box" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+"use strict";
+/* ================= constants ================= */
+const LV=["A1","A2","B1","B2","C1","C2"];
+const LV_NAME={A1:"Бастауыш",A2:"Қарапайым",B1:"Орта",B2:"Ортадан жоғары",C1:"Жоғары",C2:"Еркін"};
+const PER_LEVEL=12; // сабақ саны келесі деңгейге
+const LANGS={en:{name:"Ағылшын тілі",short:"EN",gen:"ағылшын"},ru:{name:"Орыс тілі",short:"RU",gen:"орыс"}};
+const MONTHS=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+const WD=["Дс","Сс","Ср","Бс","Жм","Сб","Жс"];
+const WD_LONG=["Дүйсенбі","Сейсенбі","Сәрсенбі","Бейсенбі","Жұма","Сенбі","Жексенбі"];
+const EMOJIS=["🦅","🐺","🐎","🦁","🐻","🦊","🐯","🐼","🦉","🐬","🌟","🔥","🏔️","🌙"];
+const TITLES=["Бастаушы","Талпынушы","Ізденуші","Табанды","Жігерлі","Шымыр","Батыл","Шебер","Батыр","Аңыз"];
+
+const QUOTES=[
+  ["Ақырын жүріп, анық бас, еңбегің кетпес далаға.","Абай"],
+  ["Талап, еңбек, терең ой, қанағат, рақым ойлап қой — бес асыл іс.","Абай"],
+  ["Бүгінгі 10 бет — жыл соңындағы бір сөре кітап.",""],
+  ["Мотивация бастайды. Әдет алып жүреді.",""],
+  ["Ең қиыны — бірінші қадам. Қалған 6 999-ы оңайырақ.",""],
+  ["Уәде — өзіңе берген ең маңызды келісім.",""],
+  ["Кішкентай қадам, бірақ күн сайын. Бар құпия осы.",""]
+];
+const TIPS=[
+  "Кітапты «алғашқы 2 бет» ережесімен баста: ашқан соң жалғасы өзі келеді.",
+  "7 000 қадам ≈ 5 км ≈ 60–70 минут жүру. Телефонмен сөйлескенде жүре сөйле.",
+  "Тіл үйренуде ұзақтықтан гөрі тұрақтылық маңызды: 3 × 30 минут бір 3 сағаттан тиімді.",
+  "Аралық қайталау: жаңа сөзді 1, 3, 7 және 14 күннен кейін қайтала — есте әлдеқайда ұзақ қалады.",
+  "Разминка: мойын, иық, бел, тізе, тобық — әрқайсысына бір минут. Таймерді қос та баста.",
+  "Жаңа әдетті бар әдетке байла: «Таңғы шайдан кейін — 10 бет».",
+  "«Екі күн қатар өткізбе» ережесі: бір күн қалса да, екіншісін ешқашан босатпа.",
+  "Ұйқы алдында экраннан гөрі қағаз кітап оқу тезірек ұйықтауға көмектеседі.",
+  "Сөзді жеке емес, сөйлеммен жатта: контекст есте сақтауды күшейтеді.",
+  "Телефонның тілін ағылшын не орысқа ауыстыр — күнделікті тегін практика.",
+  "Қадам көбейтудің оңай жолы: лифттің орнына баспалдақ, бір аялдама ерте түсу.",
+  "Оқыған кітаптан бір ойды досыңа айтып бер — сонда ол ұзақ есте қалады.",
+  "Қиын күні минимумды орында: 10 бет, 5 минут разминка. Тізбек үзілмесін.",
+  "Shadowing әдісі: дикторды тыңдап, 1–2 секунд кешігіп қайталап айт — айтылым тез жақсарады.",
+  "Досыңа уәдеңді айт: біреу көріп тұрғанда мақсатқа жету оңайырақ.",
+  "Аптасына бір рет статистикаңды қара: прогресті көру мотивацияны көтереді.",
+  "Тіл сабағын таңертең жоспарла: күн соңында ерік-жігер азаяды.",
+  "Жүргенде аудиокітап не подкаст тыңда — қадам мен тіл бір уақытта."
+];
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+// Әр тілге, әр деңгейге: [тапсырма, сілтеме, дереккөз]
+const TASKS={
+ en:{
+  A1:[["Балаларға арналған қысқа мультфильмді (10 мин) субтитрмен көр",yt("Peppa Pig English full episodes with subtitles"),"YouTube"],
+      ["Өзің туралы 5 сөйлем: видеоны көріп, үлгімен жаз",yt("introduce yourself in English for beginners"),"YouTube"],
+      ["Сандар (1–100) мен түстерді үйреніп, дауыстап айт",yt("numbers 1-100 and colors English for beginners"),"YouTube"],
+      ["10 жаңа сөз жаттап, әрқайсысымен 1 сөйлем құра","https://learnenglish.britishcouncil.org/vocabulary","British Council"],
+      ["Грамматика: «to be» етістігі, жаттығуларымен","https://learnenglish.britishcouncil.org/grammar","British Council"]],
+  A2:[["Past Simple сабағын көріп, кешегі күніңді 7 сөйлеммен жаз",yt("past simple English lesson A2"),"YouTube"],
+      ["Қысқа жаңалықты Level 1-де оқып, 5 жаңа сөз жаз","https://www.newsinlevels.com/","News in Levels"],
+      ["Кафедегі диалогты тыңдап, дауыстап қайтала",yt("ordering food in English restaurant dialogue"),"YouTube"],
+      ["Жеңіл диалог тыңдап, 5 тіркес жазып ал",yt("easy English conversation listening A2"),"YouTube"],
+      ["15 тұрақсыз етістікті жатта",yt("irregular verbs English lesson"),"YouTube"]],
+  B1:[["6 Minute English эпизодын тыңдап, 5 сөйлеммен түйінде","https://www.bbc.co.uk/learningenglish/english/features/6-minute-english","BBC Learning English"],
+      ["Level 3 жаңалықты оқып, пікіріңді 3 сөйлеммен жаз","https://www.newsinlevels.com/","News in Levels"],
+      ["Фильм көрінісін субтитрмен көріп, 10 тіркес жаз",yt("learn English with movies scenes subtitles"),"YouTube"],
+      ["Күнделік: 120 сөз жазып, қатесін тексер","https://languagetool.org/","LanguageTool"],
+      ["Шартты сөйлемдер сабағы + 10 мысал",yt("conditionals English grammar lesson B1"),"YouTube"]],
+  B2:[["TED дәрісін көріп, 5 тармақ конспект жаса","https://www.ted.com/talks","TED"],
+      ["BBC News мақаласын оқып, 3 абзацпен пікір жаз","https://www.bbc.com/news","BBC News"],
+      ["Дайын сабақ: мақала + жаттығулар","https://breakingnewsenglish.com/","Breaking News English"],
+      ["Тілдік серіктеспен 15 минут сөйлес","https://www.tandem.net/","Tandem"],
+      ["20 идиома жаттап, мысал құра",yt("English idioms B2 lesson"),"YouTube"]],
+  C1:[["Long Read мақаласын оқып, 150 сөздік түйіндеме жаз","https://www.theguardian.com/news/series/the-long-read","The Guardian"],
+      ["Түпнұсқа классикадан 10 бет оқы","https://www.gutenberg.org/ebooks/search/?sort_order=downloads","Project Gutenberg"],
+      ["Деректі фильмді субтитрсіз көріп, сөздерді жаз",yt("BBC documentary full English"),"YouTube"],
+      ["Advanced лексика: 10 сөз + синонимдер",yt("advanced English vocabulary C1"),"YouTube"],
+      ["TED тақырыбына 2 минуттық өз сөзіңді жазып ал","https://www.ted.com/talks","TED"]],
+  C2:[["Классикалық әдебиеттен 15 бет оқы","https://www.gutenberg.org/ebooks/search/?sort_order=downloads","Project Gutenberg"],
+      ["Long Read оқып, қарсы аргумент жаз","https://www.theguardian.com/news/series/the-long-read","The Guardian"],
+      ["Подкастты 1.25x жылдамдықта тыңдап, мазмұнын айт",yt("Freakonomics Radio podcast"),"YouTube"],
+      ["Қазақшадан бір абзацты аударып, DeepL-мен салыстыр","https://www.deepl.com/translator","DeepL"]]
+ },
+ ru:{
+  A1:[["Мультфильмді субтитрмен көр (10 мин)",yt("Маша и Медведь все серии"),"YouTube"],
+      ["Алфавит пен дыбыстарды қайтала",yt("русский алфавит для начинающих"),"YouTube"],
+      ["Өзің туралы 5 сөйлем: үлгіні көріп жаз",yt("рассказ о себе на русском для начинающих"),"YouTube"],
+      ["10 негізгі сөзді жатта",yt("Russian vocabulary for beginners"),"YouTube"]],
+  A2:[["Russian with Max бір эпизодын көр",yt("Russian with Max"),"YouTube"],
+      ["Септіктер: бір сабақ + 10 мысал",yt("падежи русского языка просто"),"YouTube"],
+      ["Ертегіні мәтінімен тыңда",yt("русские народные сказки аудио с текстом"),"YouTube"],
+      ["Кафедегі диалогты қайталап айт",yt("диалог в кафе на русском языке"),"YouTube"],
+      ["Етістіктің өткен шағы",yt("прошедшее время глаголов русский язык"),"YouTube"]],
+  B1:[["Орысша подкаст (15 мин) тыңдап, түйінде",yt("подкаст на медленном русском"),"YouTube"],
+      ["Кеңес фильмінің көрінісін субтитрмен көр",yt("советские фильмы с субтитрами"),"YouTube"],
+      ["Күнделік: 120 сөз жазып, қатесін тексер","https://languagetool.org/","LanguageTool"],
+      ["Емле, грамматика сұрақтары","https://gramota.ru/","Грамота.ру"],
+      ["Причастие мен деепричастие",yt("причастия и деепричастия просто"),"YouTube"]],
+  B2:[["BBC Русская служба мақаласын оқып, пікір жаз","https://www.bbc.com/russian","BBC Русская служба"],
+      ["Арзамас дәрісін тыңда","https://arzamas.academy/","Арзамас"],
+      ["ПостНаука бейнедәрісі","https://postnauka.org/","ПостНаука"],
+      ["10 фразеологизм жаттап, мысал құра",yt("русские фразеологизмы и их значение"),"YouTube"],
+      ["200 сөздік эссе жазып, тексер","https://languagetool.org/","LanguageTool"]],
+  C1:[["Чехов әңгімесін түпнұсқада оқы","https://ilibrary.ru/","Ilibrary"],
+      ["Арзамас курсынан бір сабақ","https://arzamas.academy/","Арзамас"],
+      ["Публицистикалық дәріс субтитрсіз",yt("публичная лекция на русском языке"),"YouTube"],
+      ["Кәсіби мақаланы оқып, түйіндеме жаз","https://habr.com/ru/","Хабр"]],
+  C2:[["Толстой не Достоевскийден 15 бет оқы","https://ilibrary.ru/","Ilibrary"],
+      ["Шешендік өнер: 5 минуттық сөз жазып ал",yt("ораторское искусство упражнения"),"YouTube"],
+      ["Күрделі грамматика мен стилистика","https://gramota.ru/","Грамота.ру"],
+      ["Подкастты 1.25x тыңдап, мазмұнын айт",yt("Арзамас подкаст"),"YouTube"]]
+ }
+};
+const WARM_URL=yt("5 минут утренняя зарядка");
+const PLAN={
+  A1:"Әліпби, дыбыстар, 300 негізгі сөз, «болу» етістігі, қарапайым осы шақ.",
+  A2:"Өткен және келер шақ, салыстыру, күнделікті диалогтар, 800 сөз.",
+  B1:"Шартты сөйлемдер, ырықсыз етіс, подкаст, жеңілдетілген кітаптар, 1500 сөз.",
+  B2:"Күрделі шақтар, тұрақты тіркестер, мақалалар, еркін әңгіме, 3000 сөз.",
+  C1:"Стиль мен регистр, идиомалар, түпнұсқа әдебиет, кәсіби тақырыптар.",
+  C2:"Нәзік мағыналар, көркем аударма, көпшілік алдында сөйлеу."
+};
+// 15 сұрақ: әр деңгейге 3 сұрақ (A1, A2, B1, B2, C1). Бірінші нұсқа — дұрыс жауап.
+const TEST={
+  en:[
+    ["She ___ a teacher.",["is","are","am","be"]],
+    ["I ___ coffee every morning.",["drink","drinks","drinking","am drink"]],
+    ["There ___ two cats in the garden.",["are","is","be","am"]],
+    ["Yesterday we ___ to the cinema.",["went","go","gone","going"]],
+    ["This book is ___ than that one.",["more interesting","most interesting","interestinger","as interesting"]],
+    ["I have lived here ___ 2019.",["since","for","from","during"]],
+    ["If it ___ tomorrow, we will stay at home.",["rains","will rain","rained","would rain"]],
+    ["The letter ___ by my sister yesterday.",["was written","wrote","has written","is writing"]],
+    ["I'm not used to ___ up so early.",["getting","get","got","have got"]],
+    ["By the time we arrived, the film ___.",["had already started","already starts","has already started","was already start"]],
+    ["I wish I ___ more time to travel last year.",["had had","have","would have","had have"]],
+    ["She denied ___ the money.",["taking","to take","take","to taking"]],
+    ["Hardly ___ the house when it began to rain.",["had I left","I had left","I left","did I left"]],
+    ["The proposal was turned ___ due to lack of funding.",["down","up","off","over"]],
+    ["His explanation was so ___ that nobody could follow it.",["convoluted","concise","lucid","candid"]]
+  ],
+  ru:[
+    ["Это ___ книга.",["моя","мой","моё","мои"]],
+    ["Я ___ в Алматы.",["живу","живёт","живём","жить"]],
+    ["У меня есть два ___.",["брата","брат","братьев","братом"]],
+    ["Вчера мы ___ в кино.",["ходили","ходим","пойдём","ходить"]],
+    ["Он подарил цветы ___.",["сестре","сестра","сестру","сестрой"]],
+    ["Магазин работает ___ 9 до 18.",["с","от","из","по"]],
+    ["Если бы я знал, я бы ___ тебе.",["сказал","скажу","говорю","сказать"]],
+    ["Книга, ___ я читаю, очень интересная.",["которую","который","которая","которой"]],
+    ["Нужно, чтобы ты ___ вовремя.",["пришёл","придёшь","приходишь","прийти"]],
+    ["___ домой, он сразу лёг спать.",["Вернувшись","Возвращаясь","Вернулся","Вернётся"]],
+    ["Несмотря ___ дождь, мы пошли гулять.",["на","в","о","за"]],
+    ["Он не мог не ___ на её просьбу.",["откликнуться","откликнулся","откликаясь","отклик"]],
+    ["Он говорит так, ___ всё знает.",["будто","чтобы","если","хотя"]],
+    ["Что значит «бить баклуши»?",["бездельничать","драться","спешить","хвастаться"]],
+    ["___ трудности, проект завершили в срок.",["Невзирая на","Благодаря","Вследствие","Ввиду"]]
+  ]
+};
+const ACH=[
+  {id:"first",n:"Алғашқы толық күн",d:"Кітап, қадам, разминка бір күнде",t:s=>s.fullDays>=1},
+  {id:"s3",n:"Үш күн қатар",d:"3 күндік серия",t:s=>s.best>=3},
+  {id:"s7",n:"Апта батыры",d:"7 күндік серия",t:s=>s.best>=7},
+  {id:"s21",n:"Әдет қалыптасты",d:"21 күндік серия",t:s=>s.best>=21},
+  {id:"s30",n:"Темір ерік",d:"30 күндік серия",t:s=>s.best>=30},
+  {id:"p100",n:"Жүз бет",d:"Барлығы 100 бет",t:s=>s.pages>=100},
+  {id:"p500",n:"Кітапқұмар",d:"Барлығы 500 бет",t:s=>s.pages>=500},
+  {id:"st100",n:"100 000 қадам",d:"Барлығы 100 мың қадам",t:s=>s.steps>=100000},
+  {id:"st250",n:"Ширек миллион",d:"Барлығы 250 мың қадам",t:s=>s.steps>=250000},
+  {id:"w10k",n:"Он мыңдық",d:"Бір күнде 10 000+ қадам",t:s=>s.maxSteps>=10000},
+  {id:"lw",n:"Тіл апталығы",d:"Бір аптада 3 EN + 3 RU",t:s=>s.langWeeks>=1},
+  {id:"lw4",n:"Полиглот",d:"4 тіл апталығы",t:s=>s.langWeeks>=4},
+  {id:"tested",n:"Өзіңді біл",d:"Екі тілден де деңгей тесті",t:(s,d)=>!!(d.langs&&d.langs.en&&d.langs.ru)},
+  {id:"lvup",n:"Деңгей көтерілді",d:"Тілде келесі деңгейге өт",t:s=>s.lvUps>=1},
+  {id:"friend",n:"Бірге күштіміз",d:"Алғашқы дос",t:s=>s.friends>=1},
+  {id:"xp1k",n:"1000 XP",d:"Жалпы 1000 тәжірибе",t:s=>s.xp>=1000},
+  {id:"goal",n:"Бағыт айқын",d:"Нүкте А мен Б белгіленді",t:(s,d)=>!!(d.goals&&d.goals.main&&d.goals.main.b)},
+  {id:"pomo",n:"Фокус шебері",d:"Барлығы 20 помодоро",t:s=>s.pomo>=20}
+];
+const ICONS={
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>',
+  steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="8" cy="8" rx="3" ry="4.5"/><ellipse cx="16" cy="15" rx="3" ry="4.5"/><path d="M6.5 15.5h3M14.5 22h3"/></svg>',
+  warm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>',
+  lang:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c-1 4-4 7-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg>',
+  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  friends:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.5 4.5 4"/></svg>',
+  profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
+};
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pkey=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
+const wkStart=d=>addDays(d,-((d.getDay()+6)%7));
+const fmtNum=n=>Math.round(n).toLocaleString("ru-RU").replace(/ /g," ");
+const dayNo=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function todayD(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function daysLeft(){const t=todayD();const end=new Date(t.getFullYear()+1,0,1);return Math.round((end-t)/86400000)}
+function fmtDate(k){const d=pkey(k);return d.getDate()+" "+MONTHS[d.getMonth()]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ================= state ================= */
+let db=null,userApi=null,myId=null,online=false,readOnly=false,loaded=false;
+let players={};    // id -> doc
+let meDoc=null;    // менің құжатым (локалды көшірме)
+let view="today", selDate=dkey(todayD()), lastSum=null;
+let warmT={end:0,iv:null,key:null};
+let defaultName="";
+const LOCAL_KEY="uade-local-v1";
+
+function blankDoc(){return {nick:"",emoji:"🦅",book:"",promisedAt:null,createdAt:dkey(todayD()),friends:[],ignored:[],langs:{},logs:{}}}
+function L(doc,k){return (doc&&doc.logs&&doc.logs[k])||{}}
+function myLog(k){meDoc.logs=meDoc.logs||{};if(!meDoc.logs[k])meDoc.logs[k]={};return meDoc.logs[k]}
+
+/* ================= scoring ================= */
+const coreDone=l=>(l.pages||0)>=10&&(l.steps||0)>=7000&&!!l.warm;
+function dayXP(l){
+  let x=0;const p=l.pages||0,s=l.steps||0;
+  if(p>=10)x+=20+Math.min(30,Math.floor((p-10)/5)*3);
+  if(s>=7000){x+=20;if(s>=10000)x+=10}
+  if(l.warm)x+=10; if(l.en)x+=30; if(l.ru)x+=30; x+=Math.min(8,l.pomo||0)*5;
+  if(coreDone(l))x+=20;
+  return x;
+}
+const dayLevel=l=>coreDone(l)?((l.en||l.ru)?3:2):(((l.pages||0)>0||(l.steps||0)>0||l.warm||l.en||l.ru)?1:0);
+function countLang(doc,lang){let c=0;for(const k in (doc.logs||{}))if(doc.logs[k][lang])c++;return c}
+function langInfo(doc,lang){
+  const T=doc&&doc.langs&&doc.langs[lang];if(!T)return null;
+  const count=countLang(doc,lang),done=Math.max(0,count-(T.base||0));
+  const startIdx=Math.max(0,LV.indexOf(T.start));
+  const idx=Math.min(5,startIdx+Math.floor(done/PER_LEVEL));
+  const ups=idx-startIdx;
+  const inLevel=idx===5&&startIdx+Math.floor(done/PER_LEVEL)>=5?Math.min(PER_LEVEL,done-(5-startIdx)*PER_LEVEL):done%PER_LEVEL;
+  return {level:LV[idx],idx,inLevel,ups,count,start:T.start};
+}
+function weekLang(doc,anchor,lang){const ws=wkStart(anchor);let c=0;for(let i=0;i<7;i++)if(L(doc,dkey(addDays(ws,i)))[lang])c++;return c}
+const isFriend=(a,b)=>!!(players[a]&&players[b]&&(players[a].friends||[]).includes(b)&&(players[b].friends||[]).includes(a));
+function friendIds(id){return Object.keys(players).filter(o=>o!==id&&isFriend(id,o))}
+function stats(doc,id){
+  const logs=doc.logs||{},keys=Object.keys(logs).sort(),today=dkey(todayD());
+  let xp=0,pages=0,steps=0,fullDays=0,maxSteps=0,en=0,ru=0,pomo=0;const weeks={};
+  for(const k of keys){const l=logs[k];if(k>today)continue;xp+=dayXP(l);pages+=l.pages||0;steps+=l.steps||0;maxSteps=Math.max(maxSteps,l.steps||0);
+    if(coreDone(l))fullDays++; pomo+=l.pomo||0; if(l.en)en++; if(l.ru)ru++;
+    const w=dkey(wkStart(pkey(k)));weeks[w]=weeks[w]||{en:0,ru:0};if(l.en)weeks[w].en++;if(l.ru)weeks[w].ru++;}
+  let langWeeks=0;for(const w in weeks)if(weeks[w].en>=3&&weeks[w].ru>=3)langWeeks++;
+  xp+=langWeeks*100;
+  // streak
+  let d=todayD();if(!coreDone(L(doc,dkey(d))))d=addDays(d,-1);
+  let streak=0;while(coreDone(L(doc,dkey(d)))){streak++;d=addDays(d,-1)}
+  let best=0,run=0,prev=null;
+  for(const k of keys){if(!coreDone(logs[k])){continue}const dn=dayNo(pkey(k));run=(prev!==null&&dn===prev+1)?run+1:1;prev=dn;best=Math.max(best,run)}
+  best=Math.max(best,streak);
+  const plv=Math.floor(Math.sqrt(xp/60))+1;
+  const curLvXP=60*(plv-1)**2,nextLvXP=60*plv**2;
+  const ie=langInfo(doc,"en"),ir=langInfo(doc,"ru");
+  const lvUps=(ie?ie.ups:0)+(ir?ir.ups:0);
+  const friends=id?friendIds(id).length:0;
+  // weekly xp
+  const ws=wkStart(todayD());let wxp=0,wen=0,wru=0;
+  for(let i=0;i<7;i++){const l=L(doc,dkey(addDays(ws,i)));wxp+=dayXP(l);if(l.en)wen++;if(l.ru)wru++}
+  if(wen>=3&&wru>=3)wxp+=100;
+  const s={xp,pomo,pages,steps,fullDays,maxSteps,en,ru,langWeeks,streak,best,plv,curLvXP,nextLvXP,lvUps,friends,wxp,ie,ir,
+    title:TITLES[Math.min(plv-1,TITLES.length-1)]};
+  s.ach=ACH.filter(a=>a.t(s,doc)).map(a=>a.id);
+  return s;
+}
+
+/* ================= persistence ================= */
+let saveTimer=null,saving=false,dirty=false;
+function save(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
+async function flush(){
+  if(saving||!dirty)return; dirty=false; saving=true;
+  const body=clone(meDoc);
+  try{
+    if(online&&!readOnly){await db.doc("players/"+myId).set(body)}
+    else{try{localStorage.setItem(LOCAL_KEY,JSON.stringify(body))}catch(e){}}
+  }catch(e){
+    const code=e&&e.code;
+    if(code==="invalid_argument"||code==="not_granted"){readOnly=true;renderNotice();try{localStorage.setItem(LOCAL_KEY,JSON.stringify(body))}catch(_){}}
+    else if(code==="unavailable"){dirty=true;setTimeout(flush,1500+Math.random()*1500)}
+    else if(code==="quota_exceeded"){toast("Сақтау орны толды. Иесіне хабарласыңыз.")}
+    else toast("Сақталмады, қайта көрейік…");
+  }
+  saving=false;
+  if(online&&!readOnly)players[myId]=clone(meDoc);
+  if(dirty)flush();
+}
+
+/* ================= boot ================= */
+async function boot(){
+  $("#sp-year").textContent=todayD().getFullYear();
+  $("#sp-days").textContent=daysLeft();
+  const q=QUOTES[dayNo(todayD())%QUOTES.length];
+  $("#sp-quote").innerHTML=esc(q[0])+(q[1]?"<cite>— "+esc(q[1])+"</cite>":"");
+  const c=window.claude;
+  try{userApi=c&&c.use?await c.use("user"):null}catch(e){userApi=null}
+  try{db=c&&c.use?await c.use("db"):null}catch(e){db=null}
+  if(userApi){try{myId=await userApi.id();const m=await userApi.me();defaultName=(m&&m.name)||""}catch(e){}}
+  if(db&&myId){
+    online=true;
+    const timer=setTimeout(()=>{if(!loaded){$("#sp-note").textContent="Деректерге қосылу баяу жүріп жатыр…"}},10000);
+    db.collection("players").onSnapshot(snap=>{
+      const next={};snap.docs.forEach(d=>{if(d.exists)next[d.id]=d.data()});
+      const pending=dirty||saving;
+      players=next;
+      if(pending&&meDoc)players[myId]=clone(meDoc);
+      else{meDoc=players[myId]?clone(players[myId]):(meDoc||blankDoc());players[myId]=clone(meDoc)}
+      if(!snap.metadata.fromCache){clearTimeout(timer)}
+      if(!loaded){loaded=true;onLoaded()}else{lastSum=stats(meDoc,myId);softRender()}
+    },err=>{clearTimeout(timer);if(!loaded){online=false;loadLocal();loaded=true;onLoaded()}else toast("Байланыс үзілді. Бетті жаңартыңыз.")});
+  }else{
+    loadLocal();loaded=true;onLoaded();
+  }
+}
+function loadLocal(){
+  myId=myId||"local";
+  try{const raw=localStorage.getItem(LOCAL_KEY);meDoc=raw?JSON.parse(raw):blankDoc()}catch(e){meDoc=blankDoc()}
+  players={[myId]:clone(meDoc)};
+}
+function onLoaded(){
+  if(!meDoc)meDoc=blankDoc();
+  lastSum=stats(meDoc,myId);
+  const b=$("#btn-promise");b.disabled=false;
+  if(meDoc.promisedAt){
+    b.textContent="Жалғастыру →";
+    $("#sp-note").textContent="Сен "+fmtDate(meDoc.promisedAt)+" күні уәде бердің. Бүгін де сөзіңде тұр.";
+  }else{
+    b.textContent="Мен осы жылдың соңына дейін уәде беремін";
+    $("#sp-note").textContent=online?"Батырманы басу — өзіңе және достарыңа берілген сөз.":"Жеке режим: деректер тек осы браузерде сақталады.";
+  }
+}
+$("#btn-promise").addEventListener("click",()=>{
+  if(!loaded)return;
+  if(!meDoc.promisedAt){meDoc.promisedAt=dkey(todayD());save();confetti(180)}
+  if(!meDoc.nick)showOnboard();else showApp();
+});
+
+/* ================= onboarding ================= */
+function showOnboard(){
+  $("#splash").hidden=true;$("#onboard").hidden=false;$("#app").hidden=true;
+  $("#onb-nick").value=meDoc.nick||defaultName||"";
+  $("#onb-book").value=meDoc.book||"";
+  renderEmojis($("#onb-emojis"),meDoc.emoji||"🦅");
+  window.scrollTo(0,0);
+}
+function renderEmojis(el,cur){
+  el.innerHTML=EMOJIS.map(e=>`<button type="button" data-emoji="${e}" aria-pressed="${e===cur}" aria-label="Аватар ${e}">${e}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-emoji]");if(!b)return;
+  const wrap=b.parentElement;wrap.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(wrap.id==="pf-emojis"){mutate(()=>{meDoc.emoji=b.dataset.emoji})}
+});
+$("#onb-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nick=$("#onb-nick").value.trim();if(!nick)return;
+  const em=$("#onb-emojis [aria-pressed=true]");
+  meDoc.nick=nick.slice(0,24);meDoc.emoji=em?em.dataset.emoji:"🦅";meDoc.book=$("#onb-book").value.trim().slice(0,60);
+  save();openGoals(true);
+});
+
+/* ================= app shell ================= */
+const TABS=[["today","Бүгін"],["lang","Тілдер"],["stats","Статистика"],["friends","Достар"],["profile","Профиль"]];
+function showApp(){
+  $("#splash").hidden=true;$("#onboard").hidden=true;$("#app").hidden=false;
+  setView(view);window.scrollTo(0,0);
+}
+function setView(v){
+  view=v;
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);
+  render();
+}
+function renderTabs(){
+  const inc=incoming().length;
+  $("#tabs").innerHTML=TABS.map(([id,n])=>`<button data-tab="${id}" ${view===id?'aria-current="page"':""}>${ICONS[id]}<span>${n}</span>${id==="friends"&&inc?`<span class="badge num">${inc}</span>`:""}</button>`).join("");
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){setView(t.dataset.tab);window.scrollTo(0,0)}});
+
+function renderHeader(){
+  const s=stats(meDoc,myId);
+  $("#h-ava").textContent=meDoc.emoji||"🦅";
+  $("#h-name").textContent=meDoc.nick||"Сен";
+  const pct=Math.min(100,(s.xp-s.curLvXP)/(s.nextLvXP-s.curLvXP)*100);
+  $("#h-xpbar").style.width=pct+"%";
+  $("#h-sub").textContent=`${s.plv}-деңгей · ${s.title} · ${fmtNum(s.xp)} XP`;
+  const st=$("#h-streak");st.className="streak"+(s.streak?"":" off");st.textContent="🔥 "+s.streak;
+}
+function renderNotice(){
+  let h="";
+  if(readOnly)h=`<div class="banner warn"><span>Бұл бетте жазу құқығың жоқ. Деректер тек осы браузерде сақталады. Иесінен «Editor» ретінде шақыруды сұра.</span></div>`;
+  else if(!online)h=`<div class="banner"><span>Жеке режим: деректер осы браузерде ғана. Достар бөлімі claude.ai ішінде ашқанда жұмыс істейді.</span></div>`;
+  $("#notice").innerHTML=h;
+}
+function render(){
+  if($("#app").hidden)return;
+  renderHeader();renderTabs();renderNotice();
+  const el=document.querySelector(`.view[data-view="${view}"]`);
+  ({today:renderToday,lang:renderLang,stats:renderStats,friends:renderFriends,profile:renderProfile})[view](el);
+}
+function softRender(){
+  if($("#app").hidden)return;
+  const a=document.activeElement;
+  if(a&&a.tagName==="INPUT"&&a.closest(".view")){renderHeader();renderTabs();return}
+  render();
+}
+
+/* ================= mutate + celebrations ================= */
+function mutate(fn){
+  fn();
+  if(online&&!readOnly)players[myId]=clone(meDoc);
+  save();celebrate();render();
+}
+function celebrate(){
+  const now=stats(meDoc,myId),prev=lastSum;lastSum=now;if(!prev)return;
+  const dx=now.xp-prev.xp;if(dx>0)floater("+"+dx+" XP");
+  let big=false;
+  if(now.plv>prev.plv){toast(`Жаңа деңгей: ${now.plv} — ${now.title}!`,true);big=true}
+  for(const lg of ["en","ru"]){const a=lg==="en"?prev.ie:prev.ir,b=lg==="en"?now.ie:now.ir;
+    if(a&&b&&b.idx>a.idx){toast(`${LANGS[lg].name}: ${b.level} деңгейіне көтерілдің!`,true);big=true}}
+  const newA=now.ach.filter(a=>!prev.ach.includes(a));
+  newA.forEach(id=>{const a=ACH.find(x=>x.id===id);toast("Жетістік ашылды: "+a.n,true);big=true});
+  if(now.fullDays>prev.fullDays){toast("Толық күн! +20 бонус XP");big=true}
+  if(now.langWeeks>prev.langWeeks){toast("Тіл апталығы орындалды! +100 XP",true);big=true}
+  if(big)confetti(140);
+}
+
+/* ================= TODAY ================= */
+const TK=()=>dkey(todayD());
+function startKey(doc){return (doc&&(doc.promisedAt||doc.createdAt))||TK()}
+// күйі: "g" орындалды, "r" өткен күні орындалмады, "n" бейтарап (әлі уақыт бар не бастамаған күн)
+function dayMark(doc,k){const l=L(doc,k);if(coreDone(l))return "g";if(k<TK()&&k>=startKey(doc))return "r";return "n"}
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.max(0,Math.floor((m-n)/1000));return pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60)}
+
+function renderToday(el){
+  const t=todayD(),k=selDate,l=L(meDoc,k),isToday=k===TK(),past=!isToday;
+  const s=stats(meDoc,myId);
+  const strip=[];for(let i=6;i>=0;i--){const d=addDays(t,-i),dk=dkey(d),m=dayMark(meDoc,dk);
+    strip.push(`<button data-act="sel" data-k="${dk}" aria-pressed="${dk===k}"><small>${WD[(d.getDay()+6)%7]}</small><span class="num">${d.getDate()}</span><span class="pip ${m==="g"?"p2":m==="r"?"pr":""}"></span></button>`)}
+  const sd=pkey(k),dxp=dayXP(l),full=coreDone(l);
+  const pages=l.pages||0,steps=l.steps||0;
+  const tip=TIPS[dayNo(sd)%TIPS.length];
+  const needTest=!(meDoc.langs&&meDoc.langs.en&&meDoc.langs.ru);
+  const remaining=[pages<10?"кітап":"",steps<7000?"қадам":"",!l.warm?"разминка":""].filter(Boolean);
+  const g=meDoc.goals||{};
+
+  el.innerHTML=`
+  <div class="dayhead">
+    <div><p class="label">${isToday?"Бүгін":"Өткен күн"} · ${WD_LONG[(sd.getDay()+6)%7]}</p><h2>${fmtDate(k)}</h2></div>
+    <p class="left">Жыл соңына дейін <span class="num">${daysLeft()}</span> күн</p>
+  </div>
+  <div class="strip" role="group" aria-label="Соңғы 7 күн">${strip.join("")}</div>
+  ${isToday?`<div class="deadline"><span>Бүгінгі белгілер <b>00:00</b>-ге дейін қабылданады · қалды</span><b id="dl-left">${untilMidnight()}</b></div>`
+    :`<div class="lockbar">Бұл күн жабылды: белгілер тек сол күні 00:00-ге дейін қабылданады. Жасыл — орындалды, қызыл — орындалмады.</div>`}
+  ${!g.main||!g.main.b?`<div class="banner"><span>Нүкте А мен нүкте Б-ны белгіле: қазір қайдасың және 31 желтоқсанда қайда боласың?</span><button class="btn primary small" data-act="goals">Мақсат қою</button></div>`:goalCard(g)}
+  ${needTest&&isToday?`<div class="banner"><span>Тілдердегі бастапқы деңгейіңді анықта. Тапсырмалар соған қарай беріледі.</span><button class="btn primary small" data-tab="lang">Тест тапсыру</button></div>`:""}
+  <div class="daysum ${full?"full":""}">
+    <div><p class="label">Күннің XP</p><span class="big num">+${dxp}</span></div>
+    <div style="flex:1;min-width:180px"><b>${full?"Күнделікті минимум орындалды. Жарайсың!":past?"Минимум орындалмады: "+esc(remaining.join(", ")):"Қалды: "+esc(remaining.join(", "))}</b>
+      <p class="sub">Серия: ${s.streak} күн · Ең ұзақ: ${s.best} күн</p></div>
+  </div>
+  <div class="tasks">
+    ${taskBook(l,past)}${taskSteps(l,past)}${taskWarm(l,past)}${taskLang("en",l,sd,past)}${taskLang("ru",l,sd,past)}
+    ${isToday?pomoCard(l):""}
+    <div class="tip"><p class="label">Күннің кеңесі</p><p>${esc(tip)}</p></div>
+  </div>`;
+}
+function goalCard(g){
+  return `<div class="card" style="display:grid;gap:.6rem"><div class="sec-h"><h3>Менің бағытым</h3><button class="btn ghost small" data-act="goals">Өзгерту</button></div>
+    <div class="ab"><span class="pt a">А</span><span>${esc(g.main.a||"—")}</span><span class="pt b">Б</span><b>${esc(g.main.b)}</b></div>
+    ${g.why?`<p class="sub">Неге маңызды: ${esc(g.why)}</p>`:""}</div>`;
+}
+function checkBtn(f,on,label,past,canMiss){
+  const miss=!on&&past&&canMiss;
+  return `<button class="check ${on?"on":""} ${miss?"miss":""} ${past?"lock":""}" ${past?"disabled":""} data-act="check" data-f="${f}" aria-pressed="${on}">
+    <span class="box">${on?"✓":miss?"✕":""}</span><span>${label}</span></button>`;
+}
+function taskState(done,past){return done?"done":past?"miss":""}
+function numEditor(f,val,max,steps,unit){
+  return `<details class="more"><summary>Нақты санын енгізу</summary><div class="row">
+    ${steps[0]<0?`<button class="btn small" data-act="add" data-f="${f}" data-d="${steps[0]}">${steps[0]}</button>`:""}
+    <input id="in-${f}" type="number" inputmode="numeric" min="0" max="${max}" value="${val||""}" placeholder="0" aria-label="${unit}" data-f="${f}">
+    ${steps.filter(x=>x>0).map(x=>`<button class="btn small" data-act="add" data-f="${f}" data-d="${x}">+${x}</button>`).join("")}</div></details>`;
+}
+function taskBook(l,past){
+  const p=l.pages||0,done=p>=10;
+  return `<article class="task ${taskState(done,past)}" data-task="pages">
+    <div class="task-h"><div class="ico">${ICONS.book}</div><div class="grow"><h3>Кітап</h3><p class="sub">${meDoc.book?esc(meDoc.book):"Күніне кемінде 10 бет"}</p></div><span class="xp">+20 XP</span></div>
+    ${checkBtn("pages",done,done?`Оқыдым · ${p} бет`:"10 бет оқыдым",past,true)}
+    <div class="meter"><i style="width:${Math.min(100,p*10)}%"></i></div>
+    ${past?"":numEditor("pages",p,2000,[-5,5,10],"Бет саны")}
+  </article>`;
+}
+function taskSteps(l,past){
+  const s=l.steps||0,done=s>=7000;
+  return `<article class="task ${taskState(done,past)}" data-task="steps">
+    <div class="task-h"><div class="ico">${ICONS.steps}</div><div class="grow"><h3>Қадам</h3><p class="sub">Мақсат 7 000 · 10 000-ға бонус</p></div><span class="xp">+20 XP</span></div>
+    ${checkBtn("steps",done,done?`Жүрдім · ${fmtNum(s)} қадам`:"7 000 қадам жүрдім",past,true)}
+    <div class="meter"><i style="width:${Math.min(100,s/70)}%"></i></div>
+    ${past?"":numEditor("steps",s,100000,[1000,2500],"Қадам саны")}
+  </article>`;
+}
+function taskWarm(l,past){
+  const running=!past&&warmT.iv;
+  const rem=running?Math.max(0,warmT.end-Date.now()):300000;
+  return `<article class="task ${taskState(!!l.warm,past)}" data-task="warm">
+    <div class="task-h"><div class="ico">${ICONS.warm}</div><div class="grow"><h3>Разминка</h3><p class="sub">5 минут: мойын, иық, бел, тізе, тобық</p></div><span class="xp">+10 XP</span></div>
+    ${checkBtn("warm",!!l.warm,"5 минут разминка жасадым",past,true)}
+    ${past||l.warm?"":`<div class="row" style="justify-content:space-between"><span class="clock" id="warm-clock">${mmss(rem)}</span>
+      ${running?`<button class="btn ghost small" data-act="warm-stop">Тоқтату</button>`:`<button class="btn sun small" data-act="warm-start">Таймерді бастау</button>`}</div>
+      <div class="res"><a href="${WARM_URL}" target="_blank" rel="noopener">Видеомен жасау ↗</a><small>YouTube</small></div>`}
+  </article>`;
+}
+function langTask(lang,lvl,sd){const arr=TASKS[lang][lvl];return arr[(dayNo(sd)+(lang==="ru"?2:0))%arr.length]}
+function taskLang(lang,l,sd,past){
+  const info=langInfo(meDoc,lang),wk=weekLang(meDoc,sd,lang),ws=wkStart(sd),on=!!l[lang];
+  const dots=[];for(let i=0;i<7;i++){const dk=dkey(addDays(ws,i));dots.push(`<span class="${L(meDoc,dk)[lang]?"on":""} ${dk===dkey(sd)?"cur":""}">${WD[i]}</span>`)}
+  const lvl=info?info.level:"A1";const [task,url,src]=langTask(lang,lvl,sd);
+  const weekOver=dkey(addDays(ws,6))<TK();
+  return `<article class="task ${on?"done":""}" data-task="${lang}">
+    <div class="task-h"><div class="ico t">${LANGS[lang].short}</div><div class="grow"><h3>${LANGS[lang].name}</h3>
+      <p class="sub">Аптасына 3 күн · осы апта <b class="num" style="color:${wk>=3?"var(--good)":weekOver?"var(--danger)":"inherit"}">${wk}/3</b></p></div>
+      ${info?`<span class="chip">${info.level}</span>`:`<span class="chip sun">?</span>`}<span class="xp">+30</span></div>
+    ${checkBtn(lang,on,on?"Сабақ болды":"Бүгін сабақ жасадым",past,false)}
+    <div class="wdots" aria-label="Апта күндері">${dots.join("")}</div>
+    <div class="suggest"><b>${info?`${info.level} деңгейіне тапсырма`:"Ұсынылған тапсырма"}</b>${esc(task)}
+      <div class="res" style="margin-top:.5rem"><a href="${esc(url)}" target="_blank" rel="noopener">Ашу ↗</a><small>${esc(src)}</small></div></div>
+    ${info?`<div><div class="row" style="justify-content:space-between"><span class="sub">${info.idx<5?`${LV[info.idx+1]} деңгейіне дейін`:"Шыңдау"}</span><span class="sub num">${info.inLevel}/${PER_LEVEL}</span></div><div class="meter"><i style="width:${info.inLevel/PER_LEVEL*100}%"></i></div></div>`
+      :`<button class="btn ghost small" data-act="test" data-lang="${lang}">Деңгейді анықтау тесті</button>`}
+  </article>`;
+}
+const mmss=ms=>{const s=Math.ceil(ms/1000);return pad(Math.floor(s/60))+":"+pad(s%60)};
+
+/* ---------- Pomodoro ---------- */
+const POMO_SETS={"25/5":[25,5],"50/10":[50,10],"15/3":[15,3]};
+let pomo={set:"25/5",phase:"focus",target:"book",running:false,end:0,left:25*60000,iv:null};
+function pomoLen(){const [f,b]=POMO_SETS[pomo.set];return (pomo.phase==="focus"?f:b)*60000}
+function pomoCard(l){
+  const total=pomoLen(),left=pomo.running?Math.max(0,pomo.end-Date.now()):pomo.left;
+  const n=l.pomo||0;
+  const tg={book:"Кітап",en:"Ағылшын",ru:"Орыс",other:"Басқа"};
+  return `<article class="task pomo" data-task="pomo">
+    <div class="task-h"><div class="ico" style="background:var(--danger-soft);color:var(--danger)">${ICONS.warm}</div><div class="grow"><h3>Помодоро</h3><p class="sub">Фокус → қысқа үзіліс. Әр помодоро +5 XP</p></div><span class="xp num">${n} 🍅</span></div>
+    <div class="seg" role="group" aria-label="Не үшін">${Object.entries(tg).map(([k,v])=>`<button data-act="pomo-target" data-v="${k}" aria-pressed="${pomo.target===k}">${v}</button>`).join("")}</div>
+    <div class="ring" id="pomo-ring" style="--p:${1-left/total};--pc:${pomo.phase==="focus"?"var(--danger)":"var(--good)"}"><div><div><div class="phase">${pomo.phase==="focus"?"Фокус":"Үзіліс"}</div><div class="clock" id="pomo-clock">${mmss(left)}</div></div></div></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ${pomo.running?"ghost":"primary"}" data-act="pomo-go">${pomo.running?"Пауза":left<total?"Жалғастыру":"Бастау"}</button>
+      <button class="btn ghost" data-act="pomo-reset">Қайта бастау</button>
+      ${pomo.phase==="break"?`<button class="btn ghost" data-act="pomo-skip">Үзілісті өткізу</button>`:""}</div>
+    <div class="seg" role="group" aria-label="Ұзақтығы" style="justify-content:center">${Object.keys(POMO_SETS).map(k=>`<button data-act="pomo-set" data-v="${k}" aria-pressed="${pomo.set===k}">${k}</button>`).join("")}</div>
+    <div class="tomatoes" aria-label="Бүгінгі помодоро">${"🍅".repeat(Math.min(n,16))}</div>
+  </article>`;
+}
+function pomoTick(){
+  const left=pomo.end-Date.now();
+  const c=$("#pomo-clock"),r=$("#pomo-ring");
+  if(c)c.textContent=mmss(Math.max(0,left));
+  if(r)r.style.setProperty("--p",String(1-Math.max(0,left)/pomoLen()));
+  if(left<=0){
+    clearInterval(pomo.iv);pomo.iv=null;pomo.running=false;beep();
+    if(pomo.phase==="focus"){
+      mutate(()=>{const lg=myLog(TK());lg.pomo=(lg.pomo||0)+1});
+      toast("Помодоро аяқталды! Енді үзіліс.",true);
+      pomo.phase="break";pomo.left=pomoLen();pomoStart();
+    }else{toast("Үзіліс бітті. Келесі фокусқа дайынсың ба?");pomo.phase="focus";pomo.left=pomoLen();render()}
+  }
+}
+function pomoStart(){pomo.running=true;pomo.end=Date.now()+pomo.left;clearInterval(pomo.iv);pomo.iv=setInterval(pomoTick,250);render()}
+function pomoPause(){pomo.left=Math.max(0,pomo.end-Date.now());pomo.running=false;clearInterval(pomo.iv);pomo.iv=null;render()}
+let audioCtx=null;
+function beep(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;
+  [0,.35,.7].forEach(d=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g).connect(audioCtx.destination);o.start(t+d);o.stop(t+d+.3)})}catch(e){}}
+
+/* ---------- events ---------- */
+function todayOnly(){if(selDate!==TK()){toast("Бұл күн жабылды. Тек бүгінді белгілеуге болады.");return false}return true}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="sel"){selDate=b.dataset.k;render()}
+  else if(a==="add"){if(!todayOnly())return;const f=b.dataset.f,d=+b.dataset.d;mutate(()=>{const l=myLog(TK());l[f]=Math.max(0,(l[f]||0)+d);if(!l[f])delete l[f]})}
+  else if(a==="check"){if(!todayOnly())return;const f=b.dataset.f;mutate(()=>{const l=myLog(TK());
+      if(f==="pages"){if((l.pages||0)>=10)delete l.pages;else l.pages=10}
+      else if(f==="steps"){if((l.steps||0)>=7000)delete l.steps;else l.steps=7000}
+      else{if(l[f])delete l[f];else l[f]=1}})}
+  else if(a==="warm-start"){if(todayOnly())startWarm()}
+  else if(a==="warm-stop"){clearInterval(warmT.iv);warmT.iv=null;render()}
+  else if(a==="pomo-go"){if(pomo.running)pomoPause();else{if(audioCtx===null){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}pomoStart()}}
+  else if(a==="pomo-reset"){clearInterval(pomo.iv);pomo.iv=null;pomo.running=false;pomo.phase="focus";pomo.left=pomoLen();render()}
+  else if(a==="pomo-skip"){clearInterval(pomo.iv);pomo.iv=null;pomo.running=false;pomo.phase="focus";pomo.left=pomoLen();render()}
+  else if(a==="pomo-set"){if(pomo.running)return toast("Алдымен таймерді тоқтат");pomo.set=b.dataset.v;pomo.left=pomoLen();render()}
+  else if(a==="pomo-target"){pomo.target=b.dataset.v;render()}
+  else if(a==="goals"){openGoals()}
+  else if(a==="goals-save"){saveGoals()}
+  else if(a==="goals-skip"){closeModal();showApp()}
+  else if(a==="test"){openTest(b.dataset.lang)}
+  else if(a==="friend"){friendAction(b.dataset.id,b.dataset.op)}
+  else if(a==="open-friend"){openFriend(b.dataset.id)}
+  else if(a==="close"){closeModal()}
+  else if(a==="answer"){answer(+b.dataset.i)}
+  else if(a==="save-test"){saveTest()}
+  else if(a==="theme"){setTheme(b.dataset.v)}
+});
+document.addEventListener("click",e=>{const p=e.target.closest(".person.click");if(p&&!e.target.closest("button"))openFriend(p.dataset.id)});
+document.addEventListener("input",e=>{
+  const t=e.target;if(!t.dataset||!t.dataset.f||t.type!=="number")return;
+  if(selDate!==TK())return;
+  const f=t.dataset.f,v=Math.max(0,Math.min(+t.max||1e6,parseInt(t.value,10)||0));
+  const l=myLog(TK());l[f]=v;if(!v)delete l[f];
+  if(online&&!readOnly)players[myId]=clone(meDoc);
+  save();
+  const card=t.closest(".task");if(card){const goal=f==="pages"?10:7000;card.classList.toggle("done",v>=goal);card.querySelector(".meter i").style.width=Math.min(100,v/goal*100)+"%"}
+  renderHeader();
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.f&&t.type==="number"){celebrate();render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeModal()});
+
+function startWarm(){
+  clearInterval(warmT.iv);warmT={end:Date.now()+300000,key:TK(),iv:null};
+  warmT.iv=setInterval(()=>{
+    const rem=warmT.end-Date.now();const c=$("#warm-clock");
+    if(c)c.textContent=mmss(Math.max(0,rem));
+    if(rem<=0){clearInterval(warmT.iv);warmT.iv=null;beep();if(warmT.key===TK()){mutate(()=>{myLog(TK()).warm=1});toast("5 минут өтті — разминка орындалды!")}}
+  },250);
+  render();
+}
+/* deadline ticker + midnight rollover */
+let lastDay=TK();
+setInterval(()=>{
+  const el=$("#dl-left");if(el)el.textContent=untilMidnight();
+  const k=TK();
+  if(k!==lastDay){const wasToday=selDate===lastDay;lastDay=k;if(wasToday)selDate=k;lastSum=stats(meDoc,myId);if(!$("#app").hidden)render()}
+},1000);
+
+/* ---------- Goals: point A → point B ---------- */
+const GOAL_AREAS=[
+  ["main","Басты мақсат","Қазір өміріңде нені өзгерткің келеді? Қазір қандай адамсың?","31 желтоқсанда қандай адам боласың? Нақты, өлшенетін етіп жаз."],
+  ["en","Ағылшын тілі","Қазір не істей аласың? Мыс: «қарапайым сөйлемдер құраймын, фильмді субтитрмен 30% түсінемін»","31 желтоқсанда нақты не істей аласың? Мыс: «5 минут еркін сөйлесемін, келесі деңгейге өтемін»"],
+  ["ru","Орыс тілі","Қазір не істей аласың? Мыс: «түсінемін, бірақ сөйлеуге қиналамын»","31 желтоқсанда нақты не істей аласың? Мыс: «жиналыста орысша еркін пікір айтамын»"],
+  ["book","Кітап","Соңғы айда неше кітап оқыдың? Қандай?","Жыл соңына дейін қай кітаптарды бітіресің? Атауы мен саны."],
+  ["health","Денсаулық және қадам","Қазір күніне орташа неше қадам? Өзіңді қалай сезінесің?","31 желтоқсанда: күнделікті қадам, сезім, шыдамдылық."]
+];
+function openGoals(fromOnboard){
+  const g=meDoc.goals||{};
+  openModal();
+  $("#modal-box").innerHTML=`<button class="modal-x" data-act="${fromOnboard?"goals-skip":"close"}" aria-label="Жабу">×</button>
+    <div><p class="label">Нүкте А → Нүкте Б</p><h2>Қазір қайдасың, жыл соңында қайда боласың?</h2>
+    <p class="muted" style="margin-top:.4rem">Анық мақсат — жартылай жеңіс. «Жақсырақ» емес, нақты нәтиже жаз: санмен, атаумен, әрекетпен.</p></div>
+    <div class="gform">
+      ${GOAL_AREAS.map(([id,n,pa,pb])=>`<div class="gblock"><h3>${n}</h3>
+        <label for="ga-${id}">А — қазір</label><textarea id="ga-${id}" rows="2" maxlength="300" placeholder="${esc(pa)}">${esc((g[id]&&g[id].a)||"")}</textarea>
+        <label for="gb-${id}">Б — 31 желтоқсан</label><textarea id="gb-${id}" rows="2" maxlength="300" placeholder="${esc(pb)}">${esc((g[id]&&g[id].b)||"")}</textarea></div>`).join("")}
+      <div class="gblock"><h3>Неге бұл саған маңызды?</h3><label for="g-why">Шаршаған күні осы жауапты оқисың</label><textarea id="g-why" rows="2" maxlength="300" placeholder="Мыс: «Шетелде оқу үшін», «Балаларыма үлгі болу үшін»">${esc(g.why||"")}</textarea></div>
+    </div>
+    <div class="row"><button class="btn primary" data-act="goals-save">Мақсатты сақтау</button>${fromOnboard?`<button class="btn ghost" data-act="goals-skip">Кейін толтырамын</button>`:""}</div>`;
+  $("#modal-box").dataset.onb=fromOnboard?"1":"";
+}
+function saveGoals(){
+  const g={};for(const [id] of GOAL_AREAS){const a=$("#ga-"+id).value.trim(),b=$("#gb-"+id).value.trim();if(a||b)g[id]={a,b}}
+  const why=$("#g-why").value.trim();if(why)g.why=why;
+  if(!g.main||!g.main.b){toast("Кемінде басты мақсаттың «Б» нүктесін жаз");return}
+  const onb=$("#modal-box").dataset.onb==="1";
+  closeModal();
+  if(onb){meDoc.goals=g;save();showApp();toast("Мақсат сақталды. Алға!",true)}
+  else{mutate(()=>{meDoc.goals=g});toast("Мақсат сақталды",true)}
+}
+function goalsList(g){
+  return `<div class="goals">${GOAL_AREAS.filter(([id])=>g[id]).map(([id,n])=>`<div class="goal"><span class="gl">${n}</span>
+    <div class="ab"><span class="pt a">А</span><span>${esc(g[id].a||"—")}</span><span class="pt b">Б</span><b>${esc(g[id].b||"—")}</b></div></div>`).join("")}
+    ${g.why?`<p class="sub">Неге маңызды: ${esc(g.why)}</p>`:""}</div>`;
+}
+/* ================= LANGUAGES ================= */
+function renderLang(el){
+  el.innerHTML=`<div class="sec-h"><h2>Тілдер</h2><p class="muted">Әр ${PER_LEVEL} сабақ — келесі деңгейге бір қадам. Тестті кез келген уақытта қайта тапсыруға болады.</p></div>
+  <div class="langs">${["en","ru"].map(langCard).join("")}</div>
+  <div class="card"><h3>Деңгей қалай өседі</h3><p class="muted" style="margin-top:.4rem">Тест бастапқы деңгейді анықтайды. Аптасына 3 сабақ жасасаң, шамамен 4 аптада келесі деңгейге өтесің. Бүгін бетіндегі тапсырмалар деңгейіңе қарай күрделенеді.</p></div>`;
+}
+function langCard(lang){
+  const info=langInfo(meDoc,lang);
+  if(!info)return `<div class="card" style="display:grid;gap:.8rem"><div class="task-h"><div class="ico t">${LANGS[lang].short}</div><div class="grow"><h3>${LANGS[lang].name}</h3><p class="sub">Деңгей әлі анықталмаған</p></div></div>
+    <p>15 сұрақ, 3–5 минут. A1-ден C1-ге дейінгі грамматика мен лексика.</p>
+    <button class="btn primary" data-act="test" data-lang="${lang}">Тестті бастау</button></div>`;
+  const T=meDoc.langs[lang];
+  return `<div class="card" style="display:grid;gap:.9rem">
+    <div class="task-h"><div class="ico t">${LANGS[lang].short}</div><div class="grow"><h3>${LANGS[lang].name}</h3><p class="sub">Тест: ${esc(T.start)} (${fmtDate(T.testedAt)}) · барлығы ${info.count} сабақ</p></div><span class="chip">${info.level}</span></div>
+    <div class="ladder">${LV.map((x,i)=>`<span class="${i<info.idx?"past":i===info.idx?"cur":""}">${x}</span>`).join("")}</div>
+    <div><div class="row" style="justify-content:space-between"><b>${info.level} · ${LV_NAME[info.level]}</b><span class="sub num">${info.inLevel}/${PER_LEVEL} сабақ</span></div>
+      <div class="meter" style="margin-top:.3rem"><i style="width:${info.inLevel/PER_LEVEL*100}%"></i></div></div>
+    <div class="suggest"><b>Осы деңгейдің жоспары</b>${esc(PLAN[info.level])}</div>
+    <div><p class="label">Тапсырмалар мен материалдар</p><ol class="plan">${TASKS[lang][info.level].map(([t,u,src])=>`<li>${esc(t)} · <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--sky);font-weight:800">${esc(src)} ↗</a></li>`).join("")}</ol></div>
+    <button class="btn ghost small" data-act="test" data-lang="${lang}">Тестті қайта тапсыру</button></div>`;
+}
+let test=null;
+function openTest(lang){
+  test={lang,i:0,right:[],qs:TEST[lang].map(([q,o])=>({q,ans:o[0],opts:shuffle(o)}))};
+  openModal();renderTest();
+}
+function renderTest(){
+  const box=$("#modal-box"),t=test;
+  if(t.i<t.qs.length){
+    const q=t.qs[t.i];
+    box.innerHTML=`<button class="modal-x" data-act="close" aria-label="Жабу">×</button>
+      <p class="label">${LANGS[t.lang].name} · сұрақ ${t.i+1}/${t.qs.length}</p>
+      <div class="meter"><i style="width:${t.i/t.qs.length*100}%"></i></div>
+      <p class="q">${esc(q.q)}</p>
+      <div class="opts">${q.opts.map((o,j)=>`<button data-act="answer" data-i="${j}">${esc(o)}</button>`).join("")}</div>
+      <p class="sub">Білмесең — кездейсоқ таңдама, ең ықтималын таңда. Нәтиже шынайы болсын.</p>`;
+  }else{
+    const lv=testLevel(t.right),n=t.right.filter(Boolean).length;
+    t.result=lv;
+    box.innerHTML=`<button class="modal-x" data-act="close" aria-label="Жабу">×</button>
+      <p class="label">${LANGS[t.lang].name} · нәтиже</p>
+      <div class="row" style="gap:1rem"><span class="result-lv">${lv}</span><div><b>${LV_NAME[lv]}</b><p class="sub">${n}/15 дұрыс жауап</p></div></div>
+      <div class="suggest"><b>Жоспар</b>${esc(PLAN[lv])}</div>
+      <p class="muted">Осы деңгейден бастаймыз. Әр ${PER_LEVEL} сабақ сайын деңгейің көтеріледі.</p>
+      <button class="btn primary" data-act="save-test">Деңгейді сақтау</button>`;
+  }
+}
+function testLevel(right){for(let b=0;b<5;b++){const c=right.slice(b*3,b*3+3).filter(Boolean).length;if(c<2)return LV[b]}return "C2"}
+function answer(j){const q=test.qs[test.i];test.right.push(q.opts[j]===q.ans);test.i++;renderTest()}
+function saveTest(){
+  const t=test;closeModal();
+  mutate(()=>{meDoc.langs=meDoc.langs||{};meDoc.langs[t.lang]={start:t.result,base:countLang(meDoc,t.lang),testedAt:dkey(todayD())}});
+}
+
+/* ================= STATS ================= */
+function renderStats(el){
+  const s=stats(meDoc,myId);
+  el.innerHTML=`<div class="sec-h"><h2>Статистика</h2><p class="muted">Уәде берілген күн: ${meDoc.promisedAt?fmtDate(meDoc.promisedAt):"—"}</p></div>
+  ${tilesHTML(s)}
+  <div class="charts">
+    <div class="card chart"><div class="sec-h"><h3>Қадам · 14 күн</h3><span class="sub">сызық — 7 000</span></div>${barChart(meDoc,"steps",7000)}</div>
+    <div class="card chart"><div class="sec-h"><h3>Беттер · 14 күн</h3><span class="sub">сызық — 10 бет</span></div>${barChart(meDoc,"pages",10)}</div>
+  </div>
+  <div class="card" style="display:grid;gap:.8rem"><div class="sec-h"><h3>Жыл соңына дейінгі күнтізбе</h3>${legendHTML()}</div><div class="heat-wrap">${heatHTML(meDoc)}</div></div>
+  <div class="card" style="display:grid;gap:.8rem"><h3>Жетістіктер · ${s.ach.length}/${ACH.length}</h3>
+    <div class="ach">${ACH.map(a=>`<div class="badge-c ${s.ach.includes(a.id)?"got":""}"><div class="row"><span class="medal">${s.ach.includes(a.id)?"★":"?"}</span><b>${esc(a.n)}</b></div><small>${esc(a.d)}</small></div>`).join("")}</div></div>`;
+}
+function tilesHTML(s){
+  return `<div class="tiles">
+    <div class="tile"><small>Тәжірибе</small><b class="num">${fmtNum(s.xp)} XP</b><small>${s.plv}-деңгей · ${s.title}</small></div>
+    <div class="tile"><small>Серия</small><b class="num">${s.streak} күн</b><small>ең ұзағы ${s.best}</small></div>
+    <div class="tile"><small>Оқылған бет</small><b class="num">${fmtNum(s.pages)}</b><small>≈ ${(s.pages/250).toFixed(1)} кітап</small></div>
+    <div class="tile"><small>Қадам</small><b class="num">${fmtNum(s.steps)}</b><small>≈ ${fmtNum(s.steps*0.00072)} км</small></div>
+    <div class="tile"><small>Толық күндер</small><b class="num">${s.fullDays}</b><small>минимум орындалған</small></div>
+    <div class="tile"><small>Тіл сабақтары</small><b class="num">${s.en} EN · ${s.ru} RU</b><small>${s.ie?s.ie.level:"?"} · ${s.ir?s.ir.level:"?"}</small></div>
+  </div>`;
+}
+function barChart(doc,f,goal){
+  const W=520,H=200,pl=44,pr=8,pt=10,pb=26,n=14,t=todayD();
+  const vals=[];for(let i=n-1;i>=0;i--){const d=addDays(t,-i);vals.push({d,v:L(doc,dkey(d))[f]||0})}
+  const max=Math.max(goal*1.4,...vals.map(x=>x.v));const top=niceMax(max);
+  const y=v=>pt+(H-pt-pb)*(1-v/top);const bw=(W-pl-pr)/n;
+  const ticks=[0,top/2,top];
+  let g=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">${f==="steps"?(v/1000)+"k":v}</text>`).join("");
+  g+=vals.map((x,i)=>{const h=H-pb-y(x.v),ok=x.v>=goal;return `<rect x="${pl+i*bw+bw*.18}" y="${y(x.v)}" width="${bw*.64}" height="${Math.max(0,h)}" rx="3" fill="${ok?"var(--good)":"var(--sky)"}" opacity="${ok?1:.75}"><title>${fmtDate(dkey(x.d))}: ${fmtNum(x.v)}</title></rect>`+
+    (i%2===n%2?"":`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="JetBrains Mono,monospace">${x.d.getDate()}</text>`)}).join("");
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${f==="steps"?"Қадам":"Бет"} графигі">${g}</svg>`;
+}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of [1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p}
+function legendHTML(){return `<div class="legend"><span><i style="background:var(--heat0)"></i>бос</span><span><i style="background:var(--sun-soft);box-shadow:inset 0 0 0 1px var(--sun)"></i>ішінара</span><span><i style="background:var(--sky)"></i>минимум</span><span><i style="background:var(--good)"></i>минимум + тіл</span><span><i style="background:var(--danger)"></i>орындалмады</span></div>`}
+function heatHTML(doc){
+  const t=todayD();const keys=Object.keys(doc.logs||{}).sort();
+  let start=doc.promisedAt?pkey(doc.promisedAt):t;if(keys[0]&&pkey(keys[0])<start)start=pkey(keys[0]);
+  if((t-start)/86400000<21)start=addDays(t,-21);
+  start=wkStart(start);const end=new Date(t.getFullYear(),11,31);
+  const cells=[];const months=[];
+  for(let d=start;d<=end||((d.getDay()+6)%7)!==0;d=addDays(d,1)){
+    const dk=dkey(d);
+    if(d>end){cells.push('<i class="blank"></i>');continue}
+    const lv=dayLevel(L(doc,dk));
+    const cls=d>t?"fut":lv>=2?"l"+lv:(dk<dkey(t)&&dk>=startKey(doc))?"miss":lv?"l1":"";
+    cells.push(`<i class="${cls} ${dk===dkey(t)?"today":""}" title="${fmtDate(dk)}"></i>`);
+  }
+  return `<div class="heat">${cells.join("")}</div><p class="sub" style="margin-top:.4rem">${fmtDate(dkey(start))} — 31 желтоқсан · жол = апта күні (Дс→Жс), баған = апта</p>`;
+}
+
+/* ================= FRIENDS ================= */
+function incoming(){if(!online)return [];return Object.keys(players).filter(id=>id!==myId&&players[id].nick&&(players[id].friends||[]).includes(myId)&&!(meDoc.friends||[]).includes(id)&&!(meDoc.ignored||[]).includes(id))}
+let fQuery="";
+function renderFriends(el){
+  if(!online){el.innerHTML=`<h2>Достар</h2><div class="card"><p>Достар мүмкіндігі бөліскен бетте (claude.ai ішінде) жұмыс істейді: әр адам өз аккаунтымен кіріп, бір-бірін қосады.</p></div>`;return}
+  const fr=friendIds(myId),inc=incoming();
+  const board=[myId,...fr].map(id=>({id,doc:players[id]||meDoc,s:stats(id===myId?meDoc:players[id],id)})).sort((a,b)=>b.s.wxp-a.s.wxp);
+  el.innerHTML=`<div class="sec-h"><h2>Достар</h2><p class="muted">Досың да осы бетті ашып, уәде беріп, ник қойса — осында көрінеді.</p></div>
+  ${inc.length?`<div class="card" style="display:grid;gap:.6rem"><h3>Достық сұраныстары · ${inc.length}</h3><div class="flist">${inc.map(id=>personRow(id,"in")).join("")}</div></div>`:""}
+  <div class="card" style="display:grid;gap:.7rem"><div class="sec-h"><h3>Осы аптаның көшбасшылары</h3><span class="sub">апталық XP</span></div>
+    <div class="table-wrap"><table class="board"><thead><tr><th>#</th><th>Қатысушы</th><th>XP</th><th>Серия</th><th>EN/RU</th></tr></thead><tbody>
+    ${board.map((r,i)=>`<tr class="${r.id===myId?"mine":""}"><td class="rank">${i+1}</td><td>${esc(r.doc.emoji||"")} ${esc(r.doc.nick||"—")}</td><td class="num">${fmtNum(r.s.wxp)}</td><td class="num">🔥 ${r.s.streak}</td><td class="num">${weekLang(r.doc,todayD(),"en")}/${weekLang(r.doc,todayD(),"ru")}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${fr.length?"":`<p class="sub">Әзірге досың жоқ. Төменнен іздеп, сұраныс жібер.</p>`}</div>
+  ${fr.length?`<div class="card" style="display:grid;gap:.6rem"><h3>Менің достарым · ${fr.length}</h3><div class="flist">${fr.map(id=>personRow(id,"friend")).join("")}</div></div>`:""}
+  <div class="card" style="display:grid;gap:.6rem"><h3>Қатысушыларды іздеу</h3>
+    <input id="f-search" placeholder="Ник бойынша іздеу" value="${esc(fQuery)}" aria-label="Ник бойынша іздеу">
+    <div class="flist" id="f-results">${searchResults()}</div></div>`;
+}
+function searchResults(){
+  const q=fQuery.trim().toLowerCase();
+  const ids=Object.keys(players).filter(id=>id!==myId&&players[id].nick&&!isFriend(myId,id)&&(!q||players[id].nick.toLowerCase().includes(q)));
+  if(!ids.length)return `<p class="sub">${q?"Ешкім табылмады.":"Басқа қатысушылар әлі жоқ. Сілтемені досыңа жібер."}</p>`;
+  return ids.slice(0,30).map(id=>personRow(id,"search")).join("");
+}
+document.addEventListener("input",e=>{if(e.target.id==="f-search"){fQuery=e.target.value;$("#f-results").innerHTML=searchResults()}});
+function personRow(id,mode){
+  const d=players[id]||{},s=stats(d,id);
+  const mine=(meDoc.friends||[]).includes(id),theirs=(d.friends||[]).includes(myId);
+  let act="";
+  if(mode==="in")act=`<button class="btn primary small" data-act="friend" data-op="add" data-id="${esc(id)}">Қабылдау</button><button class="btn ghost small" data-act="friend" data-op="ignore" data-id="${esc(id)}">Жасыру</button>`;
+  else if(mode==="friend")act=`<button class="btn ghost small" data-act="open-friend" data-id="${esc(id)}">Статистика</button>`;
+  else if(mine&&!theirs)act=`<button class="btn ghost small" data-act="friend" data-op="remove" data-id="${esc(id)}">Сұранысты қайтару</button>`;
+  else if(theirs)act=`<button class="btn primary small" data-act="friend" data-op="add" data-id="${esc(id)}">Қабылдау</button>`;
+  else act=`<button class="btn primary small" data-act="friend" data-op="add" data-id="${esc(id)}">+ Дос қосу</button>`;
+  return `<div class="person ${mode==="friend"?"click":""}" data-id="${esc(id)}"><div class="ava">${esc(d.emoji||"🙂")}</div>
+    <div class="grow"><div class="nm">${esc(d.nick)}</div><div class="sub">${s.plv}-деңгей · 🔥 ${s.streak} · ${fmtNum(s.xp)} XP${mine&&!theirs&&mode!=="friend"?" · сұраныс жіберілді":""}</div></div>${act}</div>`;
+}
+function friendAction(id,op){
+  if(!players[id])return;
+  if(op==="remove"&&!$("#modal").hidden)closeModal();
+  mutate(()=>{
+    meDoc.friends=meDoc.friends||[];meDoc.ignored=meDoc.ignored||[];
+    if(op==="add"){if(!meDoc.friends.includes(id))meDoc.friends.push(id);meDoc.ignored=meDoc.ignored.filter(x=>x!==id);
+      if((players[id].friends||[]).includes(myId))toast("Енді сендер доссыңдар!",true);else toast("Сұраныс жіберілді")}
+    else if(op==="remove"){meDoc.friends=meDoc.friends.filter(x=>x!==id);if(!meDoc.ignored.includes(id))meDoc.ignored.push(id)}
+    else if(op==="ignore"){meDoc.ignored.push(id)}
+  });
+}
+function openFriend(id){
+  const d=players[id];if(!d)return;const s=stats(d,id),t=todayD(),ws=wkStart(t);
+  const rows=[["Кітап (10+)",l=>(l.pages||0)>=10,l=>l.pages||""],["Қадам (7k+)",l=>(l.steps||0)>=7000,l=>l.steps?(l.steps/1000).toFixed(1)+"k":""],["Разминка",l=>!!l.warm],["Ағылшын",l=>!!l.en],["Орыс",l=>!!l.ru]];
+  const days=[];for(let i=0;i<7;i++)days.push(addDays(ws,i));
+  const mutual=isFriend(myId,id);
+  openModal();
+  $("#modal-box").innerHTML=`<button class="modal-x" data-act="close" aria-label="Жабу">×</button>
+    <div class="task-h"><div class="ava" style="width:56px;height:56px;font-size:1.8rem">${esc(d.emoji||"🙂")}</div><div class="grow"><h2>${esc(d.nick)}</h2>
+      <p class="sub">${s.plv}-деңгей · ${s.title}${d.book?" · оқып жүр: "+esc(d.book):""}</p></div></div>
+    ${tilesHTML(s)}
+    <div><h3 style="margin-bottom:.5rem">Осы апта</h3><div class="table-wrap"><table class="wk"><thead><tr><th></th>${days.map((d,i)=>`<th>${WD[i]}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map(([n,ok,val])=>`<tr><td>${n}</td>${days.map(dd=>{const l=L(d,dkey(dd));if(dd>t)return "<td class='no'>·</td>";const v=val?val(l):"";if(ok(l))return `<td class="ok">${v||"✓"}</td>`;const core=n.startsWith("Кітап")||n.startsWith("Қадам")||n==="Разминка";if(core&&dkey(dd)<dkey(t))return `<td style="color:var(--danger);font-weight:900">${v||"✕"}</td>`;return `<td class="${v?"":"no"}">${v||"–"}</td>`}).join("")}</tr>`).join("")}
+    </tbody></table></div></div>
+    ${d.goals&&d.goals.main?`<div><h3 style="margin-bottom:.5rem">Бағыты</h3>${goalsList(d.goals)}</div>`:""}
+    <div><h3 style="margin-bottom:.5rem">Күнтізбе</h3><div class="heat-wrap">${heatHTML(d)}</div></div>
+    ${mutual?`<button class="btn ghost small" data-act="friend" data-op="remove" data-id="${esc(id)}" style="justify-self:start">Достан шығару</button>`:""}`;
+}
+
+/* ================= PROFILE ================= */
+function renderProfile(el){
+  el.innerHTML=`<h2>Профиль</h2>
+  <div class="card" style="display:grid;gap:1rem;max-width:620px">
+    <div class="field"><label class="label" for="pf-nick">Ник</label><input id="pf-nick" maxlength="24" value="${esc(meDoc.nick)}"></div>
+    <div class="field"><span class="label">Аватар</span><div class="emojis" id="pf-emojis"></div></div>
+    <div class="field"><label class="label" for="pf-book">Қазір оқып жатқан кітап</label><input id="pf-book" maxlength="60" value="${esc(meDoc.book)}"></div>
+    <div class="row"><button class="btn primary" id="pf-save">Сақтау</button></div>
+  </div>
+  <div class="card" style="display:grid;gap:.6rem;max-width:620px"><div class="sec-h"><h3>Нүкте А → Нүкте Б</h3><button class="btn ghost small" data-act="goals">${meDoc.goals?"Өзгерту":"Мақсат қою"}</button></div>
+    ${meDoc.goals?goalsList(meDoc.goals):`<p class="muted">Әлі белгіленбеген.</p>`}</div>
+  <div class="card" style="display:grid;gap:.5rem;max-width:620px">
+    <h3>Менің уәдем</h3>
+    <p>«Мен ${todayD().getFullYear()} жылдың соңына дейін аптасына 3 күн ағылшын, 3 күн орыс тілін оқимын, күн сайын кемінде 10 бет кітап оқып, 7 000 қадам жүріп, 5 минут разминка жасаймын.»</p>
+    <p class="sub">Берілген күні: ${meDoc.promisedAt?fmtDate(meDoc.promisedAt):"—"} · қалды: ${daysLeft()} күн</p>
+  </div>
+  <div class="card" style="display:grid;gap:.6rem;max-width:620px">
+    <h3>Тақырып</h3>
+    <div class="row"><button class="btn small" data-act="theme" data-v="">Жүйелік</button><button class="btn small" data-act="theme" data-v="light">Жарық</button><button class="btn small" data-act="theme" data-v="dark">Қараңғы</button></div>
+  </div>
+  <div class="card" style="display:grid;gap:.4rem;max-width:620px">
+    <h3>XP қалай есептеледі</h3>
+    <p class="sub">Кітап 10+ бет: 20 XP (әр қосымша 5 бетке +3, ең көбі +30) · Қадам 7 000+: 20 XP, 10 000+: тағы +10 · Разминка: 10 XP · Помодоро: 5 XP (күніне 8-ге дейін) · Әр тіл сабағы: 30 XP · Күнделікті минимум толық: +20 · Аптасына 3 EN + 3 RU: +100.</p>
+  </div>`;
+  renderEmojis($("#pf-emojis"),meDoc.emoji);
+  $("#pf-save").onclick=()=>{const n=$("#pf-nick").value.trim();if(!n){toast("Ник бос болмауы керек");return}
+    mutate(()=>{meDoc.nick=n.slice(0,24);meDoc.book=$("#pf-book").value.trim().slice(0,60)});toast("Сақталды")};
+}
+function setTheme(v){if(v)document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("uade-theme",v)}catch(e){}}
+try{const th=localStorage.getItem("uade-theme");if(th)document.documentElement.setAttribute("data-theme",th)}catch(e){}
+
+/* ================= modal / toast / confetti ================= */
+function openModal(){$("#modal").hidden=false}
+function closeModal(){$("#modal").hidden=true;$("#modal-box").innerHTML=""}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function toast(msg,gold){const t=document.createElement("div");t.className="toast"+(gold?" gold":"");t.textContent=msg;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),3200)}
+function floater(txt){const f=document.createElement("div");f.className="floater";f.textContent=txt;const r=$("#h-xpbar").getBoundingClientRect();f.style.left=Math.max(10,r.left)+"px";f.style.top=(r.bottom+6)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}
+function confetti(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("#confetti"),ctx=cv.getContext("2d");const W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cols=["#FFD23F","#00A3C4","#1A8A4D","#F07A63","#ffffff"];
+  const ps=Array.from({length:n},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let f=0;(function tick(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()});
+    if(++f<150)requestAnimationFrame(tick);else ctx.clearRect(0,0,W,H)})();
+}
+
+
+boot();
+</script>
+
+</body>
+</html>
